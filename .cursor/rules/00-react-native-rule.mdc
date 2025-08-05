@@ -1,0 +1,28 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# React Native rules
+
+- Use functional components with hooks.
+- Follow a consistent folder structure:
+  - **app/** (for Expo Router file-based navigation)
+  - **components/** (reusable UI pieces)
+  - **screens/** (page components)
+  - **services/** (API clients, data access)
+  - **hooks/** (custom React hooks)
+  - **utils/** (helpers, constants)
+- Use **Expo Router** for file-based navigation instead of React Navigation:
+  - Define routes as files under **app/** (e.g. `app/index.tsx`, `app/profile/[id].tsx`).
+  - Leverage layouts (`layout.tsx`) for shared UI wrappers.
+- Use **NativeWind** (Tailwind-in-JS) for styling instead of StyleSheet or inline styles:
+  - Apply atomic utility classes directly on JSX elements.
+  - Keep custom style overrides in utility modules or friendly variants.
+- Use **FlatList** for large or infinite lists; avoid mapping inside a ScrollView for performance.
+- Extract reusable logic into **custom hooks** (e.g. `useFetch`, `useAuth`, `useDebounce`).
+- Implement proper **error boundaries** and **loading states** per screen or component.
+- Optimize images and assets for mobile performance:
+  - Use `expo-asset` or `react-native-fast-image` for caching.
+  - Resize and compress assets ahead of time.
+- Update README.md whenever a new change is made
